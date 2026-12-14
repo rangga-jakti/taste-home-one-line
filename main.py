@@ -2,17 +2,17 @@
 """Write one home recipe line: a dish and the trick that tastes of home.
 
 The trick is mayonnaise on the outside of a grilled cheese, pressed
-under the kettle in cast iron until the crust shatters. The humour is
-Dad calling the result extra crispy and meaning it as praise.
+under Dad's kettle until the crust crackles like thin ice. The payoff
+is one bite turning Dad into a restaurant critic at his own table.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Grilled cheese, mayo outside, cast iron, pressed under the kettle "
-    "till it shatters and pulls in strings: Dad called that extra "
-    "crispy, and meant it as praise."
+    "Grilled cheese, mayo outside, pressed under Dad's kettle "
+    "till the crust crackled like thin ice: he took one bite and "
+    "asked Mom what restaurant this was."
 )
 
 
@@ -21,12 +21,12 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 200, "the gate allows 1 to 200 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The dish, the one trick, and the family detail all have to land.
+    # One dominant thing, proven in the same breath: the crackle.
     assert line.startswith("Grilled cheese"), "name the dish first"
     assert "mayo outside" in line, "the trick is mayo, not butter"
-    assert "pressed under the kettle" in line, "the press is the move"
-    assert "shatters and pulls in strings" in line, "crust and cheese pull"
-    assert "extra crispy" in line and "praise" in line, "Dad's compliment"
+    assert "pressed under Dad's kettle" in line, "the press is the move"
+    assert "crackled like thin ice" in line, "the focal sound"
+    assert "what restaurant this was" in line, "Dad's verdict last"
     assert line.endswith("."), "one natural utterance, closed cleanly"
 
 
