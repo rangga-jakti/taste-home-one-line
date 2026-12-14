@@ -22,6 +22,10 @@ def validate(entry: str) -> None:
     """Check the entry against the brief before writing it."""
     if not 1 <= len(entry) <= 200:
         raise ValueError(f"entry must be 1-200 characters, got {len(entry)}")
+    if len(entry) != 198:
+        raise ValueError(f"entry must be exactly 198 characters, got {len(entry)}")
+    if "\u2014" in entry:
+        raise ValueError("entry must not contain an em dash")
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
     required = (
