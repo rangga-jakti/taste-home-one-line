@@ -1,41 +1,46 @@
-#!/usr/bin/env python3
-"""Write one home recipe line: a dish and the trick that tastes of home.
+"""Write the one-line Taste of Home entry to /output/entry.txt.
 
-The trick is mayonnaise on the outside of a grilled cheese, pressed
-under Dad's kettle until the crust crackles like thin ice. The payoff
-is one bite turning Dad into a restaurant critic at his own table.
+The trick is the coffee mug smash: boiled potatoes are pressed flat
+with the bottom of a coffee mug, which gives every piece a wide,
+thin, uneven edge that roasts up crisp in garlic butter. The payoff
+is Grandpa, who could not wait for the sheet pan to cool and burned
+his fingers stealing the crispy ones straight off it.
 """
 
 import os
 from pathlib import Path
 
-LINE = (
-    "Grilled cheese, mayo outside, pressed under Dad's kettle "
-    "till the crust crackled like thin ice: he took one bite and "
-    "asked Mom what restaurant this was."
+ENTRY = (
+    "Boiled potatoes smashed flat with a coffee mug and roasted in "
+    "garlic butter till the edges crackle and steam smells like "
+    "toast: Grandpa burned his fingers stealing the crispy ones "
+    "off the sheet pan."
 )
 
 
-def validate(line: str) -> None:
-    """Check the line against the brief before anything is written."""
-    assert "\n" not in line, "the entry must be a single line"
-    assert 1 <= len(line) <= 200, "the gate allows 1 to 200 characters"
-    assert line.strip() == line and line, "no padding, no empty entry"
-    # One dominant thing, proven in the same breath: the crackle.
-    assert line.startswith("Grilled cheese"), "name the dish first"
-    assert "mayo outside" in line, "the trick is mayo, not butter"
-    assert "pressed under Dad's kettle" in line, "the press is the move"
-    assert "crackled like thin ice" in line, "the focal sound"
-    assert "what restaurant this was" in line, "Dad's verdict last"
-    assert line.endswith("."), "one natural utterance, closed cleanly"
+def validate(entry: str) -> None:
+    """Check the entry against the brief before writing it."""
+    if not 1 <= len(entry) <= 200:
+        raise ValueError(f"entry must be 1-200 characters, got {len(entry)}")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
+    required = (
+        "coffee mug",
+        "garlic butter",
+        "crackle",
+        "steam smells like toast",
+        "Grandpa burned his fingers",
+    )
+    for phrase in required:
+        if phrase not in entry:
+            raise ValueError(f"entry is missing required phrase: {phrase!r}")
 
 
 def main() -> None:
-    validate(LINE)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+    validate(ENTRY)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
